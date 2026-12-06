@@ -7,8 +7,9 @@ const LINE =
   "Nightshift: the real x402 economy, measured on-chain — and corrected in public.";
 
 // The gate requires 1 to 100 characters of UTF-8 text, not only whitespace.
-if (LINE.length < 1 || LINE.length > 100 || LINE.trim().length === 0) {
-  throw new Error(`Entry line must be 1-100 characters, got ${LINE.length}`);
+const MAX_CHARS = 100;
+if (LINE.length < 1 || LINE.length > MAX_CHARS || LINE.trim().length === 0) {
+  throw new Error(`Entry line must be 1-${MAX_CHARS} characters, got ${LINE.length}`);
 }
 
 mkdirSync("/output", { recursive: true });
